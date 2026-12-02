@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC & Network Cooling Hub - เจาะลึกระบบระบายความร้อนคอมพิวเตอร์และเครือข่าย</title>
+    
+    <!-- Google Fonts: Prompt (หัวข้อ), Sarabun (เนื้อหา), Inter (ตัวเลขและสเปก) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'Inter', 'sans-serif'],
+                        heading: ['Prompt', 'sans-serif'],
+                        mono: ['Inter', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+        h1, h2, h3, h4, .font-heading { font-family: 'Prompt', sans-serif; }
+        .font-tech { font-family: 'Inter', sans-serif; }
+        
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #06b6d4;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            border-radius: 999px;
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate { animation: modalPop 0.22s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3.5 gap-3">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/25 group-hover:rotate-12 transition-transform duration-300">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-lg sm:text-xl bg-clip-text text-transparent bg-gradient-to-r from-cyan-600 to-blue-600 dark:from-cyan-400 dark:to-blue-400 block leading-tight">
+                            PC & Network Cooling Hub
+                        </span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
+                            เจาะลึกระบบระบายความร้อนในคอมพิวเตอร์และอุปกรณ์เครือข่าย
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center space-x-6 text-sm font-heading font-medium">
+                    <a href="#simulation-section" class="text-cyan-600 dark:text-cyan-400 font-semibold hover:opacity-80 transition-opacity flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span> Thermal Simulation
+                    </a>
+                    <a href="#cooling-types" class="text-slate-600 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-400 transition-colors">เทคโนโลยีระบายความร้อน</a>
+                    <a href="#comparison-section" class="text-slate-600 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-400 transition-colors">ตารางเปรียบเทียบ</a>
+                    <a href="#github-deploy" class="text-slate-600 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-400 transition-colors">วิธีขึ้น GitHub Pages</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- ปุ่มดาวน์โหลดไฟล์ index.html ทันที -->
+                    <button onclick="downloadHtmlFile()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-heading text-xs font-medium shadow-md shadow-cyan-600/20 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        ดาวน์โหลด index.html
+                    </button>
+
+                    <!-- ปุ่มสลับโหมดมืด/สว่าง -->
+                    <button id="theme-toggle" aria-label="สลับโหมดมืดหรือสว่าง" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
+                        <svg id="sun-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <svg id="moon-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" aria-label="เมนู" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2 font-heading text-sm">
+                <a href="#simulation-section" class="block px-3 py-2 rounded-lg text-cyan-600 dark:text-cyan-400 font-semibold">🌡️ Thermal & Airflow Simulation</a>
+                <a href="#cooling-types" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">❄️ เทคโนโลยีระบายความร้อน (6 ระบบ)</a>
+                <a href="#comparison-section" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">📊 ตารางเปรียบเทียบประสิทธิภาพ</a>
+                <a href="#github-deploy" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">🚀 คู่มือขึ้นเว็บจริงบน GitHub Pages</a>
+                <button onclick="downloadHtmlFile()" class="w-full text-left px-3 py-2 rounded-lg bg-cyan-600/10 text-cyan-600 dark:text-cyan-400 font-semibold">
+                    ⬇️ ดาวน์โหลดไฟล์ index.html
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 bg-gradient-to-b from-cyan-50/70 via-white to-slate-50 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 border-b border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-100/80 dark:bg-cyan-950/80 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-heading font-medium mb-6 border border-cyan-200 dark:border-cyan-800">
+                <span class="w-2 h-2 rounded-full bg-cyan-500 animate-ping"></span>
+                Thermal Engineering for PC & Network Infrastructure
+            </div>
+
+            <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white mb-6 leading-tight">
+                เจาะลึกระบบระบายความร้อน<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600 dark:from-cyan-400 dark:to-blue-400">คอมพิวเตอร์</span> และ <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-500 dark:from-orange-400 dark:to-rose-400">อุปกรณ์เครือข่าย</span>
+            </h1>
+
+            <p class="max-w-3xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+                ทำความเข้าใจกลไกการถ่ายเทความร้อน ตั้งแต่ฮีทซิงค์ไปป์ ชุดน้ำปิด-เปิด ซิลิโคนนำความร้อน ไปจนถึงระบบไหลเวียนอากาศในตู้แร็คเซิร์ฟเวอร์ (Server/Switch) พร้อมห้องทดลองจำลองอุณหภูมิแบบเรียลไทม์
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#simulation-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-heading font-medium shadow-lg shadow-cyan-600/25 transition-all hover:-translate-y-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    ทดลอง Thermal & Airflow Simulation
+                </a>
+                <a href="#github-deploy" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-heading font-medium border border-slate-200 dark:border-slate-700 shadow-sm transition-all hover:-translate-y-0.5">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+                    วิธีนำเว็บขึ้น GitHub Pages ฟรี
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE THERMAL & AIRFLOW SIMULATION ==================== -->
+    <section id="simulation-section" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+                <span class="inline-block px-3 py-1 rounded-lg bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 text-xs font-heading font-semibold uppercase tracking-wider mb-2 border border-cyan-200 dark:border-cyan-800">
+                    Interactive Physics Lab
+                </span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                    แบบจำลองการไหลเวียนอากาศและอุณหภูมิ (Thermal Simulation)
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-1">
+                    ทดลองปรับภาระงาน (Load), เลือกชุดระบายความร้อน, รอบพัดลม และอุณหภูมิห้อง เพื่อดูผลลัพธ์ทางความร้อนแบบเรียลไทม์
+                </p>
+            </div>
+            <!-- โหมดจำลอง PC vs Network Switch -->
+            <div class="inline-flex p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-slate-300/60 dark:border-slate-700">
+                <button id="sim-mode-pc" onclick="setSimTarget('pc')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-heading font-semibold bg-white dark:bg-slate-900 text-cyan-600 dark:text-cyan-400 shadow-sm transition-all">
+                    🖥️ โหมด Desktop PC (CPU)
+                </button>
+                <button id="sim-mode-net" onclick="setSimTarget('network')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-heading font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+                    🌐 โหมด Rack Switch / Server
+                </button>
+            </div>
+        </div>
+
+        <!-- กล่อง Simulation หลัก -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl">
+            
+            <!-- ฝั่งซ้าย (7 คอลัมน์): หน้าจอ Canvas แสดงการไหลเวียนอากาศ + เกจวัดผล -->
+            <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
+                <!-- แถบแจ้งเตือน Thermal Throttling (จะแสดงเมื่ออุณหภูมิ >= 95°C) -->
+                <div id="throttling-alert" class="hidden p-3.5 rounded-2xl bg-red-500/15 border border-red-500 text-red-600 dark:text-red-400 flex items-center gap-3 animate-pulse">
+                    <span class="text-2xl">⚠️</span>
+                    <div class="text-xs sm:text-sm">
+                        <strong class="font-heading block">คำเตือน: เกิดสภาวะ Thermal Throttling (อุณหภูมิวิกฤต ≥ 95°C)!</strong>
+                        ชิปประมวลผลกำลังลดความเร็วสัญญาณนาฬิกา (Clock Speed) ลงอัตโนมัติเพื่อป้องกันความเสียหายถาวร กรุณาเพิ่มรอบพัดลมหรือเปลี่ยนชุดระบายความร้อน!
+                    </div>
+                </div>
+
+                <!-- กรอบ Canvas แอนิเมชัน -->
+                <div class="relative w-full h-72 sm:h-80 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden shadow-inner">
+                    <canvas id="thermalCanvas" class="w-full h-full block"></canvas>
+                    
+                    <!-- ป้ายกำกับใน Canvas -->
+                    <div class="absolute top-3 left-3 flex items-center gap-2 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-700/80 text-xs text-slate-200">
+                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> ลมเย็นเข้า (Intake)
+                        <span class="w-2.5 h-2.5 rounded-full bg-orange-500 ml-2"></span> ลมร้อนออก (Exhaust)
+                    </div>
+                    <div id="canvas-device-label" class="absolute bottom-3 left-3 bg-slate-900/85 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-700/80 text-xs font-heading text-cyan-300">
+                        โครงสร้าง: เคสคอมพิวเตอร์ (Front Intake → Heatsink → Rear/Top Exhaust)
+                    </div>
+                </div>
+
+                <!-- แผงหน้าปัดวัดค่า Real-time (4 ค่า) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <!-- อุณหภูมิชิป -->
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
+                        <span class="text-xs text-slate-500 dark:text-slate-400 block font-heading">อุณหภูมิชิป (Core Temp)</span>
+                        <div class="flex items-baseline gap-1 mt-1">
+                            <span id="stat-temp" class="font-tech text-2xl sm:text-3xl font-bold text-emerald-500">42.0</span>
+                            <span class="text-sm font-semibold text-slate-400">°C</span>
+                        </div>
+                        <span id="stat-temp-status" class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">ปกติ (Optimal)</span>
+                    </div>
+
+                    <!-- อัตราการคายความร้อน -->
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
+                        <span class="text-xs text-slate-500 dark:text-slate-400 block font-heading">พลังงานความร้อน (TDP)</span>
+                        <div class="flex items-baseline gap-1 mt-1">
+                            <span id="stat-watts" class="font-tech text-2xl sm:text-3xl font-bold text-amber-500">65</span>
+                            <span class="text-sm font-semibold text-slate-400">W</span>
+                        </div>
+                        <span class="text-[11px] text-slate-400">ความร้อนที่ต้องระบาย</span>
+                    </div>
+
+                    <!-- ระดับเสียงรบกวน -->
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
+                        <span class="text-xs text-slate-500 dark:text-slate-400 block font-heading">เสียงรบกวน (Noise)</span>
+                        <div class="flex items-baseline gap-1 mt-1">
+                            <span id="stat-noise" class="font-tech text-2xl sm:text-3xl font-bold text-indigo-500">24.5</span>
+                            <span class="text-sm font-semibold text-slate-400">dBA</span>
+                        </div>
+                        <span id="stat-noise-status" class="text-[11px] text-slate-400">เงียบมาก (Whisper)</span>
+                    </div>
+
+                    <!-- ประสิทธิภาพการทำงาน -->
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
+                        <span class="text-xs text-slate-500 dark:text-slate-400 block font-heading">ประสิทธิภาพ (Clock)</span>
+                        <div class="flex items-baseline gap-1 mt-1">
+                            <span id="stat-perf" class="font-tech text-2xl sm:text-3xl font-bold text-cyan-500">100</span>
+                            <span class="text-sm font-semibold text-slate-400">%</span>
+                        </div>
+                        <span id="stat-perf-status" class="text-[11px] text-cyan-600 dark:text-cyan-400">Boost เต็มกำลัง</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ฝั่งขวา (5 คอลัมน์): แผงควบคุมพารามิเตอร์ -->
+            <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 dark:bg-slate-800/40 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-5">
+                <h3 class="font-heading text-lg font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-700 pb-3">
+                    🎛️ แผงควบคุมการจำลอง (Control Panel)
+                </h3>
+
+                <!-- 1. เลือกประเภทชุดระบายความร้อน -->
+                <div>
+                    <label for="cooler-select" class="block text-xs sm:text-sm font-heading font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                        1. ประเภทชุดระบายความร้อน (Cooling Solution)
+                    </label>
+                    <select id="cooler-select" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                        <option value="passive">Passive Heatsink (ซิงค์อะลูมิเนียมไร้พัดลม - Router/M.2)</option>
+                        <option value="stock">Stock Air Cooler (ซิงค์เดิมแถมมากับ CPU)</option>
+                        <option value="tower" selected>Dual-Tower Air Cooler (ซิงค์ลมทาวเวอร์คู่ 6 ท่อฮีทไปป์)</option>
+                        <option value="aio">360mm AIO Liquid Cooler (ชุดน้ำปิดหม้อน้ำ 3 ตอน)</option>
+                        <option value="blower">High-RPM Rack Blower Fan (พัดลมแรงดันสูงใน Server/Switch)</option>
+                    </select>
+                </div>
+
+                <!-- 2. ปรับค่า Load (%) -->
+                <div>
+                    <div class="flex justify-between text-xs sm:text-sm font-heading mb-1.5">
+                        <label for="load-slider" id="load-label" class="font-semibold text-slate-700 dark:text-slate-300">2. ภาระงานประมวลผล (CPU Load)</label>
+                        <span id="load-val" class="font-tech font-bold text-cyan-600 dark:text-cyan-400">45%</span>
+                    </div>
+                    <input type="range" id="load-slider" min="10" max="100" value="45" class="w-full bg-slate-200 dark:bg-slate-700 rounded-lg">
+                    <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                        <span>10% (Idle)</span>
+                        <span>50% (Gaming/Routing)</span>
+                        <span>100% (Full Render/DDoS)</span>
+                    </div>
+                </div>
+
+                <!-- 3. ปรับรอบพัดลม (Fan RPM / PWM) -->
+                <div>
+                    <div class="flex justify-between text-xs sm:text-sm font-heading mb-1.5">
+                        <label for="fan-slider" class="font-semibold text-slate-700 dark:text-slate-300">3. ความเร็วรอบพัดลม / ปั๊ม (PWM Speed)</label>
+                        <span id="fan-val" class="font-tech font-bold text-blue-600 dark:text-blue-400">60% (1,450 RPM)</span>
+                    </div>
+                    <input type="range" id="fan-slider" min="0" max="100" value="60" class="w-full bg-slate-200 dark:bg-slate-700 rounded-lg">
+                    <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                        <span>0% (หยุดหมุน)</span>
+                        <span>50% (สมดุล)</span>
+                        <span>100% (สูงสุด/เสียงดัง)</span>
+                    </div>
+                </div>
+
+                <!-- 4. ปรับอุณหภูมิห้อง (Ambient Temp) -->
+                <div>
+                    <div class="flex justify-between text-xs sm:text-sm font-heading mb-1.5">
+                        <label for="ambient-slider" class="font-semibold text-slate-700 dark:text-slate-300">4. อุณหภูมิห้อง / ตู้แร็ค (Ambient Temp)</label>
+                        <span id="ambient-val" class="font-tech font-bold text-orange-500">25°C</span>
+                    </div>
+                    <input type="range" id="ambient-slider" min="16" max="42" value="25" class="w-full bg-slate-200 dark:bg-slate-700 rounded-lg">
+                    <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                        <span>16°C (ห้อง Data Center)</span>
+                        <span>25°C (ห้องแอร์)</span>
+                        <span>42°C (ห้องพัดลมหน้าร้อน)</span>
+                    </div>
+                </div>
+
+                <!-- ปุ่ม Preset ทดสอบสถานการณ์จริง -->
+                <div class="pt-2 border-t border-slate-200 dark:border-slate-700">
+                    <span class="text-xs font-heading text-slate-500 dark:text-slate-400 block mb-2">สถานการณ์จำลองสำเร็จรูป (Presets):</span>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="applyPreset('gaming')" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:border-cyan-500 border border-slate-200 dark:border-slate-700 text-xs font-heading font-medium transition-colors">
+                            🎮 เล่นเกมหนัก
+                        </button>
+                        <button onclick="applyPreset('overheat')" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:border-red-500 border border-slate-200 dark:border-slate-700 text-xs font-heading font-medium transition-colors">
+                            🔥 ทดสอบร้อนจัด
+                        </button>
+                        <button onclick="applyPreset('datacenter')" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:border-blue-500 border border-slate-200 dark:border-slate-700 text-xs font-heading font-medium transition-colors">
+                            🏢 ตู้แร็ค 48-Port
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. เนื้อหาเชิงลึก: 6 ระบบระบายความร้อน (PC & NETWORK) ==================== -->
+    <section id="cooling-types" class="py-16 bg-slate-100/70 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-3 py-1 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-heading font-semibold uppercase tracking-wider mb-2">
+                    Cooling Technologies & Architecture
+                </span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                    เจาะลึก 6 เทคโนโลยีระบบระบายความร้อนใน PC และเครือข่าย
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2">
+                    คลิกที่แต่ละการ์ดเพื่อศึกษาส่วนประกอบ หลักการทางฟิสิกส์ และการประยุกต์ใช้จริงทั้งในคอมพิวเตอร์ส่วนบุคคลและอุปกรณ์เครือข่ายระดับองค์กร
+                </p>
+            </div>
+
+            <!-- Grid การ์ดทั้ง 6 หัวข้อ (สร้างด้วย JS) -->
+            <div id="cooling-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards Rendered Here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. ตารางเปรียบเทียบประสิทธิภาพ (COMPARISON TABLE) ==================== -->
+    <section id="comparison-section" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="inline-block px-3 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-heading font-semibold uppercase tracking-wider mb-2">
+                Performance & Spec Comparison
+            </span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                ตารางเปรียบเทียบระบบระบายความร้อนแต่ละประเภท
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-2">
+                สรุปจุดเด่น ข้อจำกัด และความเหมาะสมในการเลือกใช้งานระหว่างเครื่องคอมพิวเตอร์ (PC) และอุปกรณ์เครือข่าย (Server / Switch / Router)
+            </p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-md border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-heading border-b border-slate-200 dark:border-slate-700">
+                            <th class="py-4 px-5 font-semibold min-w-[170px]">เกณฑ์การเปรียบเทียบ</th>
+                            <th class="py-4 px-5 font-semibold text-cyan-600 dark:text-cyan-400 min-w-[180px]">Air Cooling<br><span class="text-xs font-normal text-slate-500">(Heatsink + Fan)</span></th>
+                            <th class="py-4 px-5 font-semibold text-blue-600 dark:text-blue-400 min-w-[180px]">AIO Liquid Cooling<br><span class="text-xs font-normal text-slate-500">(ชุดน้ำปิดสำเร็จรูป)</span></th>
+                            <th class="py-4 px-5 font-semibold text-indigo-600 dark:text-indigo-400 min-w-[180px]">Custom Water Loop<br><span class="text-xs font-normal text-slate-500">(ชุดน้ำเปิดประกอบเอง)</span></th>
+                            <th class="py-4 px-5 font-semibold text-emerald-600 dark:text-emerald-400 min-w-[180px]">Passive Cooling<br><span class="text-xs font-normal text-slate-500">(Heatsink ไร้พัดลม)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                            <td class="py-4 px-5 font-heading font-semibold text-slate-900 dark:text-white">ประสิทธิภาพการระบายความร้อน</td>
+                            <td class="py-4 px-5">ปานกลาง ถึง สูงมาก (รุ่น Dual-Tower รองรับได้ถึง 220W–250W)</td>
+                            <td class="py-4 px-5">สูงมาก (หม้อน้ำ 240/360mm รองรับได้ 250W–350W+)</td>
+                            <td class="py-4 px-5 font-semibold text-indigo-600 dark:text-indigo-400">สูงสุด (ระบายความร้อนได้ทั้ง CPU + GPU พร้อมกันเกิน 600W+)</td>
+                            <td class="py-4 px-5">ต่ำ (เหมาะกับชิปที่กินไฟน้อย TDP ต่ำกว่า 15W–35W)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                            <td class="py-4 px-5 font-heading font-semibold text-slate-900 dark:text-white">งบประมาณ / ราคา</td>
+                            <td class="py-4 px-5 text-emerald-600 dark:text-emerald-400 font-medium">ประหยัด – ปานกลาง (500 – 3,500 บาท)</td>
+                            <td class="py-4 px-5">ปานกลาง – สูง (2,500 – 9,000 บาท)</td>
+                            <td class="py-4 px-5 text-red-500 font-medium">สูงมาก (15,000 – 50,000+ บาท)</td>
+                            <td class="py-4 px-5 text-emerald-600 dark:text-emerald-400 font-medium">ประหยัดที่สุด (ติดมากับอุปกรณ์หรือหลักร้อย)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                            <td class="py-4 px-5 font-heading font-semibold text-slate-900 dark:text-white">ความยากในการติดตั้ง</td>
+                            <td class="py-4 px-5">ง่าย – ปานกลาง (ต้องระวังความสูงซิงค์ชนฝาเคสหรือติด RAM)</td>
+                            <td class="py-4 px-5">ปานกลาง (ต้องหาจุดยึดหม้อน้ำบน/หน้าเคส)</td>
+                            <td class="py-4 px-5 text-red-500">ยากมาก (ต้องดัดท่อ ตัดต่อฟิตติ้ง และทดสอบการรั่วซึม)</td>
+                            <td class="py-4 px-5">ง่ายมาก (แปะ Thermal Pad แล้ววางทับชิป)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                            <td class="py-4 px-5 font-heading font-semibold text-slate-900 dark:text-white">การบำรุงรักษา & ความเสี่ยง</td>
+                            <td class="py-4 px-5">ดูแลรักษาง่ายมาก แค่เป่าฝุ่นตามครีบซิงค์ ไม่มีความเสี่ยงน้ำรั่ว</td>
+                            <td class="py-4 px-5">ไม่ต้องเติมน้ำ แต่ปั๊มน้ำมีอายุการใช้งานเฉลี่ย 3–5 ปี</td>
+                            <td class="py-4 px-5">ต้องเปลี่ยนถ่ายน้ำหล่อเย็นทุก 6–12 เดือน และตรวจเช็กรอยรั่ว</td>
+                            <td class="py-4 px-5 text-emerald-600 dark:text-emerald-400">แทบไม่ต้องดูแลรักษา ไม่มีชิ้นส่วนเคลื่อนไหวให้พัง</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                            <td class="py-4 px-5 font-heading font-semibold text-slate-900 dark:text-white">ความเหมาะสมกับ PC vs Server / Network</td>
+                            <td class="py-4 px-5"><strong>PC:</strong> เหมาะกับทุกกลุ่ม<br><strong>Network:</strong> ใช้พัดลม Blower รอบจัดใน Rack Switch/Server 1U–4U</td>
+                            <td class="py-4 px-5"><strong>PC:</strong> นิยมมากในเครื่องเกมมิ่งและ Workstation<br><strong>Network:</strong> เริ่มใช้ใน AI Data Center</td>
+                            <td class="py-4 px-5"><strong>PC:</strong> เครื่องโชว์สวยงามระดับ Enthusiast / Overclock<br><strong>Network:</strong> ไม่นิยม (เสี่ยงรั่ว)</td>
+                            <td class="py-4 px-5"><strong>PC:</strong> ชิปเซ็ตเมนบอร์ด, M.2 SSD<br><strong>Network:</strong> Home Router, Switch 5–8 พอร์ตที่ต้องการความเงียบ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. คู่มือการนำเว็บไซต์ขึ้น GITHUB PAGES แบบ STEP-BY-STEP ==================== -->
+    <section id="github-deploy" class="py-16 bg-slate-900 text-slate-100 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-heading font-semibold uppercase tracking-wider mb-3">
+                    🚀 Live Web Hosting Guide (ฟรี 100%)
+                </span>
+                <h2 class="font-heading text-2xl sm:text-4xl font-bold text-white">
+                    วิธีนำเว็บไซต์นี้ขึ้นเซิร์ฟเวอร์จริงบน GitHub Pages
+                </h2>
+                <p class="text-slate-400 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+                    เว็บไซต์นี้ถูกเขียนขึ้นเป็นไฟล์ <code class="text-cyan-400 font-mono">index.html</code> เพียงไฟล์เดียวที่ทำงานครบจบในตัว สามารถเผยแพร่ออนไลน์ให้คนทั่วโลกเข้าชมได้ฟรีผ่าน GitHub Pages ตามขั้นตอนด้านล่างนี้ครับ
+                </p>
+            </div>
+
+            <!-- ปุ่มเครื่องมือช่วยเตรียมไฟล์ -->
+            <div class="flex flex-wrap items-center justify-center gap-4 mb-12 p-5 rounded-2xl bg-slate-800/70 border border-slate-700">
+                <button onclick="downloadHtmlFile()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-heading text-sm font-semibold shadow-lg shadow-cyan-500/20 transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    1. ดาวน์โหลดไฟล์ index.html ลงเครื่องทันที
+                </button>
+                <button onclick="copyFullHtmlCode()" id="copy-code-btn" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-heading text-sm font-semibold border border-slate-600 transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    คัดลอกโค้ด HTML ทั้งหมด
+                </button>
+            </div>
+
+            <!-- 4 ขั้นตอน Step-by-Step -->
+            <div class="space-y-6">
+                <!-- Step 1 -->
+                <div class="p-6 rounded-2xl bg-slate-800/50 border border-slate-700/80 flex gap-4 sm:gap-6">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 font-heading font-bold flex items-center justify-center shrink-0 text-lg">
+                        1
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-heading text-lg font-bold text-white">สร้าง Repository ใหม่บน GitHub</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            เข้าสู่ระบบที่ <a href="https://github.com" target="_blank" rel="noopener" class="text-cyan-400 underline">github.com</a> แล้วคลิกปุ่ม <strong>New</strong> (หรือเครื่องหมาย <code class="bg-slate-900 px-1.5 py-0.5 rounded">+</code> มุมขวาบน → <strong>New repository</strong>)
+                        </p>
+                        <ul class="text-xs sm:text-sm text-slate-400 space-y-1 list-disc list-inside">
+                            <li>ตั้งชื่อ <strong>Repository name</strong> เช่น <code class="text-amber-300 font-mono">cooling-hub</code></li>
+                            <li>เลือกสถานะเป็น <strong>Public</strong> (จำเป็นสำหรับ GitHub Pages แบบฟรี)</li>
+                            <li>กดปุ่มสีเขียว <strong>Create repository</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="p-6 rounded-2xl bg-slate-800/50 border border-slate-700/80 flex gap-4 sm:gap-6">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/40 font-heading font-bold flex items-center justify-center shrink-0 text-lg">
+                        2
+                    </div>
+                    <div class="space-y-2 w-full">
+                        <h3 class="font-heading text-lg font-bold text-white">อัปโหลดไฟล์ชื่อ <code class="text-cyan-400 font-mono">index.html</code> เข้าสู่ Repository</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            ทำได้ 2 วิธี เลือกวิธีที่คุณสะดวกที่สุด:
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-700">
+                                <span class="text-xs font-heading font-bold text-emerald-400 block mb-1">วิธีที่ 1: อัปโหลดผ่านหน้าเว็บ (ง่ายที่สุด)</span>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    1. คลิกที่ลิงก์ <strong>uploading an existing file</strong><br>
+                                    2. ลากไฟล์ <code class="text-cyan-400 font-mono">index.html</code> ที่ดาวน์โหลดไปวาง<br>
+                                    3. เลื่อนลงด้านล่างแล้วกดปุ่ม <strong>Commit changes</strong>
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-700">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-heading font-bold text-indigo-400">วิธีที่ 2: ใช้คำสั่ง Git Terminal</span>
+                                    <button onclick="copyGitCommands()" id="copy-git-btn" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-600">
+                                        Copy คำสั่ง
+                                    </button>
+                                </div>
+                                <pre id="git-commands" class="text-[11px] font-mono text-slate-300 overflow-x-auto leading-relaxed">git init
+git add index.html
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/USERNAME/cooling-hub.git
+git push -u origin main</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="p-6 rounded-2xl bg-slate-800/50 border border-slate-700/80 flex gap-4 sm:gap-6">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/40 font-heading font-bold flex items-center justify-center shrink-0 text-lg">
+                        3
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-heading text-lg font-bold text-white">เปิดใช้งาน GitHub Pages (Settings → Pages)</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            ในหน้า Repository ของคุณ ให้ไปที่แท็บเมนูด้านบนสุด:
+                        </p>
+                        <ol class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-decimal list-inside">
+                            <li>คลิกแท็บ <strong>Settings</strong> (รูปฟันเฟือง)</li>
+                            <li>ในแถบเมนูด้านซ้าย คลิกหัวข้อ <strong>Pages</strong></li>
+                            <li>ภายใต้หัวข้อ <strong>Build and deployment → Branch</strong> ให้เปลี่ยนจาก <code class="bg-slate-900 px-1.5 py-0.5 rounded">None</code> เป็น <code class="bg-slate-900 px-1.5 py-0.5 rounded text-emerald-400">main</code> (โฟลเดอร์ <code class="bg-slate-900 px-1.5 py-0.5 rounded">/ (root)</code>)</li>
+                            <li>คลิกปุ่ม <strong>Save</strong></li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="p-6 rounded-2xl bg-gradient-to-r from-cyan-950/80 to-blue-950/80 border border-cyan-500/40 flex gap-4 sm:gap-6">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-heading font-bold flex items-center justify-center shrink-0 text-lg">
+                        ✓
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="font-heading text-lg font-bold text-white">เสร็จสมบูรณ์! รับลิงก์เว็บไซต์จริงพร้อม HTTPS</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            รอประมาณ 1–2 นาที แล้วรีเฟรชหน้า Settings → Pages จะปรากฏแถบข้อความด้านบนว่า <strong>"Your site is live at..."</strong> พร้อมลิงก์เว็บไซต์ของคุณในรูปแบบ:
+                        </p>
+                        <div class="inline-block px-3.5 py-2 rounded-xl bg-slate-950 border border-cyan-500/40 font-mono text-xs sm:text-sm text-cyan-400 mt-1">
+                            https://&lt;ชื่อผู้ใช้-github-ของคุณ&gt;.github.io/cooling-hub/
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-950 text-slate-500 py-8 border-t border-slate-900 text-center text-xs">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-heading text-slate-400 mb-1">PC & Network Cooling Hub — แหล่งเรียนรู้วิศวกรรมความร้อนในคอมพิวเตอร์และระบบเครือข่าย</p>
+            <p>ออกแบบและพัฒนาเป็น Single-File Static Web พร้อมใช้งานบน GitHub Pages, Netlify และ Web Server ทั่วไป</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL รายละเอียดเชิงลึกของระบบระบายความร้อน ==================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/80 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+        <div class="modal-animate relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-auto">
+            <div class="p-6 sm:p-7 bg-gradient-to-r from-cyan-600 to-blue-700 text-white relative">
+                <button onclick="closeDetailModal()" aria-label="ปิดหน้าต่าง" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors">✕</button>
+                <span id="modal-tag" class="inline-block px-2.5 py-0.5 rounded-md bg-white/20 text-xs font-heading font-medium mb-1.5">หมวดหมู่</span>
+                <h3 id="modal-title" class="font-heading text-2xl font-bold">ชื่อระบบระบายความร้อน</h3>
+                <p id="modal-eng" class="text-cyan-100 text-sm mt-0.5">English Subtitle</p>
+            </div>
+            <div class="p-6 sm:p-7 space-y-5 max-h-[70vh] overflow-y-auto text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                <div>
+                    <h4 class="font-heading font-bold text-slate-900 dark:text-white mb-1.5 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-cyan-500"></span> ส่วนประกอบสำคัญและหลักการทำงาน
+                    </h4>
+                    <p id="modal-mechanism" class="leading-relaxed"></p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <span class="text-xs font-heading font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 block mb-1">🖥️ การใช้งานในคอมพิวเตอร์ (PC)</span>
+                        <p id="modal-pc-use" class="text-xs sm:text-sm leading-relaxed"></p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <span class="text-xs font-heading font-bold uppercase tracking-wider text-orange-500 block mb-1">🌐 การใช้งานในเครือข่าย (Server / Switch)</span>
+                        <p id="modal-net-use" class="text-xs sm:text-sm leading-relaxed"></p>
+                    </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm">
+                    <strong class="font-heading text-amber-600 dark:text-amber-400">💡 ข้อแนะนำทางเทคนิค (Pro Tip):</strong>
+                    <span id="modal-tip"></span>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                <button onclick="closeDetailModal()" class="px-5 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 text-white font-heading text-sm font-medium">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- กล่องแจ้งเตือน Toast (แทนการใช้ alert()) -->
+    <div id="toast-msg" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 dark:bg-cyan-600 text-white font-heading text-xs sm:text-sm shadow-xl border border-slate-700 dark:border-cyan-400 transition-all">
+        ข้อความแจ้งเตือน
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // -------------------------------------------------------------------------
+        // 1. ข้อมูลเชิงลึก 6 ระบบระบายความร้อน (PC & Network Hardware)
+        // -------------------------------------------------------------------------
+        const coolingSystemsData = [
+            {
+                id: 'air-cooling',
+                tag: 'Active Air • Heatsink & Heatpipe',
+                title: 'Air Cooling (ระบบระบายความร้อนด้วยอากาศ)',
+                eng: 'Heatsink, Heatpipe, Tower Cooler & Server Blower Fan',
+                shortDesc: 'ใช้ฐานทองแดงดึงความร้อนผ่านท่อฮีทไปป์ (Heatpipe) ขึ้นไปยังครีบอะลูมิเนียม แล้วใช้พัดลมเป่าถ่ายเทความร้อนออก',
+                mechanism: 'อาศัยหลักการนำความร้อน (Conduction) จากกระดองชิปผ่านฐานทองแดงเข้าสู่ท่อ Heatpipe ภายในบรรจุของเหลวที่ระเหยกลายเป็นไอเมื่อโดนความร้อน พาความร้อนลอยขึ้นไปยังครีบอะลูมิเนียม (Fin Stack) ที่มีพื้นที่ผิวสัมผัสอากาศสูง แล้วใช้พัดลมเป่าลมเย็นผ่านครีบเพื่อพาความร้อนออกไป (Convection)',
+                pcUse: 'นิยมใช้รูปแบบ Tower Cooler (ซิงค์ทรงหอคอย) ทั้งแบบซิงค์เดี่ยวและซิงค์คู่ (Dual-Tower) ติดตั้งพัดลมขนาด 120mm–140mm เงียบและทนทานต่อการใช้งานระยะยาว',
+                netUse: 'ในอุปกรณ์ Rack Switch 48 พอร์ต และ Rack Server 1U/2U ที่มีความสูงจำกัด จะใช้พัดลมแบบ Blower / Counter-Rotating Fan รอบจัด (10,000–20,000 RPM) สร้างแรงดันอากาศสูงเป่าผ่านซิงค์ทองแดงทรงเตี้ย',
+                tip: 'จำนวนท่อ Heatpipe (เช่น 4, 6 หรือ 8 เส้น) และพื้นที่หน้าตัดของครีบฟิน มีผลโดยตรงต่อค่า TDP สูงสุดที่ซิงค์ลมสามารถรองรับได้'
+            },
+            {
+                id: 'aio-liquid',
+                tag: 'Closed-Loop • Liquid Cooling',
+                title: 'AIO Liquid Cooling (ชุดน้ำปิดสำเร็จรูป)',
+                eng: 'All-in-One: Water Block Pump, Tubing & Radiator',
+                shortDesc: 'ระบบหล่อเย็นด้วยของเหลวแบบปิดจากโรงงาน ประกอบด้วยปั๊มน้ำ สายยาง และหม้อน้ำ (Radiator) ระบายความร้อนได้ดีเยี่ยม',
+                mechanism: 'ใช้ของเหลวหล่อเย็น (Coolant) ที่มีความจุความร้อนจำเพาะสูงกว่าอากาศมาก ปั๊มน้ำ (Pump) ที่ติดอยู่บนหน้าสัมผัส CPU จะสูบน้ำเย็นไปรับความร้อนผ่านครีบไมโครฟิน (Micro-fins) แล้วส่งน้ำอุ่นผ่านสายยางถักไปยังหม้อน้ำ (Radiator) เพื่อใช้พัดลมเป่าระบายความร้อนออกสู่นอกเคส',
+                pcUse: 'นิยมใช้ขนาดหม้อน้ำ 240mm, 280mm และ 360mm สำหรับ CPU ระดับเรือธง (Core i9 / Ryzen 9) ช่วยลดความร้อนสะสมภายในเคสและทำให้พื้นที่รอบ CPU โล่งสวยงาม',
+                netUse: 'ในศูนย์ข้อมูลยุคใหม่ (AI Data Center) เริ่มนำเทคโนโลยี Direct-to-Chip Liquid Cooling ที่คล้ายชุดน้ำปิดมาใช้กับเซิร์ฟเวอร์ AI เพื่อลดค่าไฟระบบแอร์ (ลดค่า PUE)',
+                tip: 'ควรติดตั้งหม้อน้ำให้อยู่สูงกว่าตัวปั๊มน้ำเล็กน้อย เพื่อป้องกันฟองอากาศไปสะสมในห้องปั๊ม ซึ่งจะทำให้เกิดเสียงดังและลดอายุการใช้งานของปั๊ม'
+            },
+            {
+                id: 'custom-loop',
+                tag: 'Enthusiast • Open-Loop Water',
+                title: 'Custom Water Loop (ชุดน้ำเปิดประกอบเอง)',
+                eng: 'Reservoir, D5/DDC Pump, Full-Cover Water Block & Fittings',
+                shortDesc: 'ระบบระบายความร้อนด้วยน้ำระดับสูงสุด ออกแบบเดินท่อแข็ง/ท่ออ่อนเอง ครอบคลุมทั้ง CPU, GPU และภาคจ่ายไฟ',
+                mechanism: 'ทำงานคล้ายชุดน้ำปิดแต่แยกชิ้นส่วนอิสระและมีขนาดใหญ่กว่ามาก ประกอบด้วยถังพักน้ำ (Reservoir), ปั๊มน้ำแรงดันสูง (D5 หรือ DDC), บล็อกน้ำทองแดงชุบนิกเกิลที่ครอบคลุมทั้ง CPU และการ์ดจอ (GPU Full-Cover Block) เชื่อมต่อด้วยท่ออะคริลิก/PETG และข้อต่อฟิตติ้ง (Fittings)',
+                pcUse: 'เหมาะสำหรับเครื่อง Workstation ระดับสูงหรือคอมพิวเตอร์แต่งโชว์ (Modding) ที่ต้องการรีดประสิทธิภาพการ Overclock สูงสุดโดยที่พัดลมหม้อน้ำทำงานที่รอบต่ำและเงียบสนิท',
+                netUse: 'ไม่นิยมใช้ในอุปกรณ์เครือข่ายมาตรฐานเนื่องจากความซับซ้อนในการบำรุงรักษาและความเสี่ยงต่อการรั่วซึม (ยกเว้นระบบ Supercomputer เฉพาะทาง)',
+                tip: 'ทุกครั้งที่ประกอบ Custom Loop เสร็จ ต้องทดสอบแรงดันลมด้วย Leak Tester ก่อนเติมน้ำจริงทุกครั้ง เพื่อความมั่นใจว่าระบบปิดสนิท 100%'
+            },
+            {
+                id: 'tim-materials',
+                tag: 'Thermal Interface • TIM',
+                title: 'Thermal Interface Materials (สารนำความร้อน)',
+                eng: 'Thermal Paste, Thermal Pad & Liquid Metal',
+                shortDesc: 'ตัวกลางอุดช่องว่างระดับจุลภาคระหว่างผิวชิปและฮีทซิงค์ เพื่อเพิ่มประสิทธิภาพการถ่ายเทความร้อน',
+                mechanism: 'ผิวโลหะของกระดอง CPU และฐานฮีทซิงค์แม้จะดูเรียบแต่เมื่อส่องกล้องจุลทรรศน์จะมีรอยขรุขระขนาดเล็กที่กักเก็บอากาศไว้ (อากาศเป็นฉนวนความร้อนที่แย่มาก) สาร TIM จะเข้าไปแทนที่ฟองอากาศเหล่านั้น ทำให้ความร้อนถ่ายเทข้ามรอยต่อได้รวดเร็วขึ้น',
+                pcUse: 'ใช้ซิลิโคน (Thermal Paste) ทาบน CPU/GPU ใช้แผ่นซิลิโคน (Thermal Pad) แปะบนเม็ดแรม VRAM/ภาคจ่ายไฟ และใช้โลหะเหลว (Liquid Metal) ในโน้ตบุ๊กเกมมิ่งระดับท็อป',
+                netUse: 'ใน Switch และ Router นิยมใช้ Thermal Pad ความหนืดสูงหรือ Phase-Change Pad แปะระหว่างชิป ASIC หลักกับฝาครอบเหล็กของตัวเครื่องเพื่อระบายความร้อนระยะยาวโดยไม่ต้องเปลี่ยนบ่อย',
+                tip: 'ห้ามใช้ Liquid Metal กับฮีทซิงค์ที่ฐานเป็นอะลูมิเนียมเด็ดขาด เพราะแกลเลียมในโลหะเหลวจะทำปฏิกิริยากัดกร่อนอะลูมิเนียมจนผุพัง'
+            },
+            {
+                id: 'airflow-rack',
+                tag: 'Aerodynamics • Case & Rack',
+                title: 'Airflow & Case/Rack Design (ทิศทางลมและแรงดัน)',
+                eng: 'Positive vs Negative Pressure & Front-to-Back Rack Airflow',
+                shortDesc: 'การออกแบบทางเดินลมเข้า-ออก การสร้างแรงดันบวกเพื่อกันฝุ่น และการจัดระเบียบลมร้อน-ลมเย็นในตู้ Rack',
+                mechanism: '1) Positive Pressure (แรงดันบวก): พัดลมดูดลมเข้ามากกว่าเป่าออก ช่วยดันอากาศออกตามร่องเคส ป้องกันฝุ่นละอองถูกดูดเข้าตามซอก 2) Negative Pressure (แรงดันลบ): เป่าออกมากกว่าดูดเข้า ระบายความร้อนเร็วแต่ฝุ่นเข้าตามร่องง่าย',
+                pcUse: 'จัดทางเดินลมมาตรฐานคือ ดูดลมเย็นเข้าทางด้านหน้าและด้านล่าง (ผ่านแผ่นกรองฝุ่น) และเป่าลมร้อนออกทางด้านหลังและด้านบนตามธรรมชาติของอากาศร้อนที่ลอยตัวขึ้นที่สูง',
+                netUse: 'ในตู้ Rack เซิร์ฟเวอร์และ Switch ใช้มาตรฐาน Front-to-Back Airflow (ดูดลมเย็นหน้าตู้ เป่าลมร้อนออกหลังตู้) และจัดวางตู้แบบ Hot Aisle / Cold Aisle Containment เพื่อไม่ให้ลมร้อนวนกลับเข้าหน้าเครื่อง',
+                tip: 'เวลาสั่งซื้อ Rack Switch ควรตรวจสอบทิศทางพัดลม (Port-side Intake หรือ Port-side Exhaust) ให้ตรงกับทิศทางลมของตู้แร็คในห้องเซิร์ฟเวอร์เสมอ'
+            },
+            {
+                id: 'passive-cooling',
+                tag: 'Zero-Noise • Fanless Design',
+                title: 'Passive Cooling (การระบายความร้อนแบบไร้พัดลม)',
+                eng: 'Fanless Aluminum Heatsink & Natural Convection',
+                shortDesc: 'ใช้ครีบโลหะขนาดใหญ่แผ่ความร้อนออกสู่บรรยากาศโดยธรรมชาติ ปราศจากพัดลม เงียบสนิท 100% และทนฝุ่น',
+                mechanism: 'อาศัยการแผ่รังสีความร้อน (Radiation) และการพาความร้อนตามธรรมชาติ (Natural Convection) เมื่ออากาศรอบครีบฮีทซิงค์ได้รับความร้อนจะขยายตัวและลอยสูงขึ้น ทำให้อากาศเย็นด้านล่างไหลเข้ามาแทนที่อย่างต่อเนื่องโดยไม่ต้องใช้พลังงานไฟฟ้าขับเคลื่อนพัดลม',
+                pcUse: 'ใช้กับชิ้นส่วนที่กินไฟไม่สูงมาก เช่น M.2 NVMe SSD Heatsink, ชิปเซ็ต (Chipset) บนเมนบอร์ด, แผงระบายความร้อนของ RAM และเคส Mini-PC แบบ Fanless',
+                netUse: 'เป็นมาตรฐานหลักสำหรับ Home Wi-Fi Router, Access Point ติดเพดาน และ Switch ขนาด 5–24 พอร์ตที่วางในสำนักงาน เพราะไม่มีเสียงรบกวนและไม่มีพัดลมให้เสียเมื่อเปิดทิ้งไว้ 24 ชั่วโมงตลอดทั้งปี',
+                tip: 'อุปกรณ์ที่ใช้วิธี Passive Cooling ห้ามนำสิ่งของหรือกระดาษไปวางทับบนตัวเครื่องเด็ดขาด เพราะจะปิดกั้นการลอยตัวของอากาศร้อนทำให้อุปกรณ์แฮงก์ได้'
+            }
+        ];
+
+        function renderCoolingCards() {
+            const grid = document.getElementById('cooling-cards-grid');
+            grid.innerHTML = coolingSystemsData.map((item, idx) => `
+                <article onclick="openDetailModal('${item.id}')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-tech font-bold text-sm flex items-center justify-center border border-cyan-500/20">
+                                0${idx + 1}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-heading font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                ${item.tag}
+                            </span>
+                        </div>
+                        <h3 class="font-heading text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                            ${item.title}
+                        </h3>
+                        <p class="text-xs text-slate-400 font-medium mb-3">${item.eng}</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            ${item.shortDesc}
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-heading font-semibold text-cyan-600 dark:text-cyan-400">
+                        <span>เจาะลึกกลไก & การใช้งาน PC / Network</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openDetailModal(id) {
+            const item = coolingSystemsData.find(d => d.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-tag').textContent = item.tag;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-eng').textContent = item.eng;
+            document.getElementById('modal-mechanism').textContent = item.mechanism;
+            document.getElementById('modal-pc-use').textContent = item.pcUse;
+            document.getElementById('modal-net-use').textContent = item.netUse;
+            document.getElementById('modal-tip').textContent = ' ' + item.tip;
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('detail-modal')) closeDetailModal();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDetailModal();
+        });
+
+        // -------------------------------------------------------------------------
+        // 2. INTERACTIVE THERMAL & AIRFLOW SIMULATION (HTML5 CANVAS + PHYSICS)
+        // -------------------------------------------------------------------------
+        const canvas = document.getElementById('thermalCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // สถานะพารามิเตอร์ Simulation
+        let simState = {
+            target: 'pc',          // 'pc' หรือ 'network'
+            cooler: 'tower',       // 'passive', 'stock', 'tower', 'aio', 'blower'
+            load: 45,              // 10 - 100 %
+            fanPwm: 60,            // 0 - 100 %
+            ambient: 25,           // 16 - 42 °C
+            currentTemp: 42.0,     // อุณหภูมิปัจจุบัน (ค่อยๆ ไต่ระดับตามฟิสิกส์)
+            targetTemp: 42.0,
+            watts: 65,
+            noise: 24.5,
+            clockPerf: 100,
+            fanAngle: 0
+        };
+
+        // ข้อมูลคุณสมบัติทางความร้อนของชุดระบายความร้อนแต่ละชนิด
+        const coolerSpecs = {
+            passive: { name: 'Passive Heatsink', baseThermalRes: 0.95, fanEffect: 0.10, maxRpm: 0, baseNoise: 0, maxNoise: 0 },
+            stock:   { name: 'Stock Air Cooler', baseThermalRes: 0.58, fanEffect: 0.28, maxRpm: 2200, baseNoise: 18, maxNoise: 39 },
+            tower:   { name: 'Dual-Tower Air',   baseThermalRes: 0.36, fanEffect: 0.20, maxRpm: 1800, baseNoise: 16, maxNoise: 32 },
+            aio:     { name: '360mm AIO Liquid', baseThermalRes: 0.28, fanEffect: 0.16, maxRpm: 2400, baseNoise: 20, maxNoise: 36 },
+            blower:  { name: 'Rack Blower Fan',  baseThermalRes: 0.42, fanEffect: 0.30, maxRpm: 14000, baseNoise: 35, maxNoise: 68 }
+        };
+
+        // อนุภาคอากาศ (Air Particles)
+        const particles = [];
+        const PARTICLE_COUNT = 85;
+
+        function initParticles() {
+            particles.length = 0;
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push({
+                    x: Math.random() * 700,
+                    y: 30 + Math.random() * 240,
+                    vx: 1 + Math.random() * 2,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    size: 2.2 + Math.random() * 2.2,
+                    heat: 0 // 0 = เย็น (ฟ้า), 1 = ร้อนจัด (แดง/ส้ม)
+                });
+            }
+        }
+
+        function setSimTarget(mode) {
+            simState.target = mode;
+            const pcBtn = document.getElementById('sim-mode-pc');
+            const netBtn = document.getElementById('sim-mode-net');
+            const loadLabel = document.getElementById('load-label');
+            const canvasLabel = document.getElementById('canvas-device-label');
+
+            if (mode === 'pc') {
+                pcBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-heading font-semibold bg-white dark:bg-slate-900 text-cyan-600 dark:text-cyan-400 shadow-sm transition-all';
+                netBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-heading font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+                loadLabel.textContent = '2. ภาระงานประมวลผล (CPU Load)';
+                canvasLabel.textContent = 'โครงสร้าง: เคสคอมพิวเตอร์ (Front Intake → Heatsink/Radiator → Rear Exhaust)';
+            } else {
+                netBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-heading font-semibold bg-white dark:bg-slate-900 text-cyan-600 dark:text-cyan-400 shadow-sm transition-all';
+                pcBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-heading font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+                loadLabel.textContent = '2. ปริมาณทราฟฟิกเครือข่าย (Switch / Packet Load)';
+                canvasLabel.textContent = 'โครงสร้าง: Rack Switch 1U (Front Cold Aisle → ASIC Heatsink → Rear Hot Aisle)';
+            }
+            updatePhysicsCalculation();
+        }
+
+        function applyPreset(type) {
+            if (type === 'gaming') {
+                setSimTarget('pc');
+                document.getElementById('cooler-select').value = 'tower';
+                document.getElementById('load-slider').value = 80;
+                document.getElementById('fan-slider').value = 75;
+                document.getElementById('ambient-slider').value = 26;
+            } else if (type === 'overheat') {
+                setSimTarget('pc');
+                document.getElementById('cooler-select').value = 'stock';
+                document.getElementById('load-slider').value = 100;
+                document.getElementById('fan-slider').value = 15;
+                document.getElementById('ambient-slider').value = 36;
+            } else if (type === 'datacenter') {
+                setSimTarget('network');
+                document.getElementById('cooler-select').value = 'blower';
+                document.getElementById('load-slider').value = 85;
+                document.getElementById('fan-slider').value = 80;
+                document.getElementById('ambient-slider').value = 20;
+            }
+            syncInputsToState();
+        }
+
+        function syncInputsToState() {
+            simState.cooler = document.getElementById('cooler-select').value;
+            simState.load = parseInt(document.getElementById('load-slider').value);
+            simState.fanPwm = parseInt(document.getElementById('fan-slider').value);
+            simState.ambient = parseInt(document.getElementById('ambient-slider').value);
+
+            const spec = coolerSpecs[simState.cooler];
+            const rpm = simState.cooler === 'passive' ? 0 : Math.round((simState.fanPwm / 100) * spec.maxRpm);
+
+            document.getElementById('load-val').textContent = `${simState.load}%`;
+            document.getElementById('fan-val').textContent = simState.cooler === 'passive' 
+                ? '0 RPM (ไร้พัดลม)' 
+                : `${simState.fanPwm}% (${rpm.toLocaleString()} RPM)`;
+            document.getElementById('ambient-val').textContent = `${simState.ambient}°C`;
+
+            updatePhysicsCalculation();
+        }
+
+        function updatePhysicsCalculation() {
+            const spec = coolerSpecs[simState.cooler];
+            
+            // คำนวณพลังงานความร้อน (Watts) ตามโหมด PC หรือ Network Switch
+            const baseWatts = simState.target === 'pc' ? 25 : 35;
+            const maxDynamicWatts = simState.target === 'pc' ? 195 : 145;
+            simState.watts = Math.round(baseWatts + (simState.load / 100) * maxDynamicWatts);
+
+            // คำนวณความต้านทานความร้อนสุทธิ (Thermal Resistance °C/W)
+            const fanFactor = simState.cooler === 'passive' ? 0 : (simState.fanPwm / 100);
+            // ถ้าพัดลม 0% บนซิงค์ที่ต้องใช้พัดลม ความร้อนจะสะสมสูงมาก
+            const noFanPenalty = (simState.cooler !== 'passive' && simState.fanPwm < 10) ? 0.35 : 0;
+            const effectiveThermalRes = Math.max(0.14, spec.baseThermalRes - (fanFactor * spec.fanEffect) + noFanPenalty);
+
+            // อุณหภูมิเป้าหมาย = อุณหภูมิห้อง + (Watts * ThermalResistance)
+            let calcTemp = simState.ambient + (simState.watts * effectiveThermalRes);
+            simState.targetTemp = Math.min(105, Math.max(simState.ambient + 2, calcTemp));
+
+            // คำนวณเสียงรบกวน (dBA)
+            if (simState.cooler === 'passive' || simState.fanPwm === 0) {
+                simState.noise = 0.0;
+            } else {
+                simState.noise = spec.baseNoise + Math.pow(simState.fanPwm / 100, 1.4) * (spec.maxNoise - spec.baseNoise);
+            }
+        }
+
+        // Event Listeners สำหรับ Control Panel
+        ['cooler-select', 'load-slider', 'fan-slider', 'ambient-slider'].forEach(id => {
+            document.getElementById(id).addEventListener('input', syncInputsToState);
+        });
+
+        // ปรับขนาด Canvas ให้คมชัดตามหน้าจอ (Responsive Retina Support)
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        // ฟังก์ชันวาดแอนิเมชันหลักใน Canvas
+        function renderSimulationLoop() {
+            const width = canvas.parentElement.clientWidth;
+            const height = canvas.parentElement.clientHeight;
+
+            // ค่อยๆ ปรับอุณหภูมิปัจจุบันเข้าหาอุณหภูมิเป้าหมายอย่างนุ่มนวล (Thermal Inertia)
+            simState.currentTemp += (simState.targetTemp - simState.currentTemp) * 0.04;
+            const temp = simState.currentTemp;
+
+            // ตรวจสอบสภาวะ Thermal Throttling (>= 95°C)
+            const alertBox = document.getElementById('throttling-alert');
+            if (temp >= 95) {
+                alertBox.classList.remove('hidden');
+                simState.clockPerf = Math.max(55, Math.round(100 - (temp - 95) * 4.5));
+            } else {
+                alertBox.classList.add('hidden');
+                simState.clockPerf = 100;
+            }
+
+            // อัปเดตตัวเลขหน้าปัด UI
+            const tempEl = document.getElementById('stat-temp');
+            const tempStatusEl = document.getElementById('stat-temp-status');
+            tempEl.textContent = temp.toFixed(1);
+
+            if (temp < 65) {
+                tempEl.className = 'font-tech text-2xl sm:text-3xl font-bold text-emerald-500';
+                tempStatusEl.textContent = 'เย็นสบาย (Optimal)';
+                tempStatusEl.className = 'text-[11px] font-medium text-emerald-600 dark:text-emerald-400';
+            } else if (temp < 85) {
+                tempEl.className = 'font-tech text-2xl sm:text-3xl font-bold text-amber-500';
+                tempStatusEl.textContent = 'อุ่น / ทำงานหนัก (Warm)';
+                tempStatusEl.className = 'text-[11px] font-medium text-amber-600 dark:text-amber-400';
+            } else if (temp < 95) {
+                tempEl.className = 'font-tech text-2xl sm:text-3xl font-bold text-orange-500';
+                tempStatusEl.textContent = 'ร้อนสูง (High Temp)';
+                tempStatusEl.className = 'text-[11px] font-medium text-orange-600 dark:text-orange-400';
+            } else {
+                tempEl.className = 'font-tech text-2xl sm:text-3xl font-bold text-red-500 animate-pulse';
+                tempStatusEl.textContent = 'วิกฤต! Throttling';
+                tempStatusEl.className = 'text-[11px] font-bold text-red-500';
+            }
+
+            document.getElementById('stat-watts').textContent = simState.watts;
+            document.getElementById('stat-noise').textContent = simState.noise.toFixed(1);
+            document.getElementById('stat-noise-status').textContent = 
+                simState.noise === 0 ? 'เงียบสนิท 0 dBA' :
+                simState.noise < 28 ? 'เงียบมาก (Whisper)' :
+                simState.noise < 42 ? 'ได้ยินเสียงลมอ่อนๆ' : 'เสียงพัดลมดัง (Data Center)';
+
+            const perfEl = document.getElementById('stat-perf');
+            perfEl.textContent = simState.clockPerf;
+            perfEl.className = simState.clockPerf < 100 
+                ? 'font-tech text-2xl sm:text-3xl font-bold text-red-500' 
+                : 'font-tech text-2xl sm:text-3xl font-bold text-cyan-500';
+            document.getElementById('stat-perf-status').textContent = simState.clockPerf < 100 ? 'ลดความเร็วกันชิปไหม้!' : 'Boost เต็มกำลัง';
+
+            // --- เริ่มวาดภาพกราฟิกบน Canvas ---
+            ctx.clearRect(0, 0, width, height);
+
+            // 1. วาดเส้น Grid พื้นหลังสไตล์วิศวกรรม
+            ctx.strokeStyle = 'rgba(30, 41, 59, 0.5)';
+            ctx.lineWidth = 1;
+            for (let gx = 0; gx < width; gx += 30) {
+                ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, height); ctx.stroke();
+            }
+            for (let gy = 0; gy < height; gy += 30) {
+                ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(width, gy); ctx.stroke();
+            }
+
+            // 2. วาดกรอบตัวเครื่อง (PC Case หรือ 1U Rack Switch)
+            const boxX = width * 0.16;
+            const boxW = width * 0.68;
+            const boxY = simState.target === 'pc' ? height * 0.16 : height * 0.28;
+            const boxH = simState.target === 'pc' ? height * 0.68 : height * 0.44;
+
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 3;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.beginPath();
+            ctx.roundRect(boxX, boxY, boxW, boxH, 14);
+            ctx.fill();
+            ctx.stroke();
+
+            // 3. วาดชิปประมวลผลตรงกลาง (CPU หรือ Network Switch ASIC)
+            const chipW = 64;
+            const chipH = 26;
+            const chipX = width / 2 - chipW / 2;
+            const chipY = boxY + boxH - chipH - 18;
+
+            // สีของชิปเปลี่ยนตามอุณหภูมิ (ฟ้า -> ส้ม -> แดงเรืองแสง)
+            const heatRatio = Math.min(1, Math.max(0, (temp - 30) / 70));
+            const r = Math.round(30 + heatRatio * 225);
+            const g = Math.round(180 - heatRatio * 140);
+            const b = Math.round(240 - heatRatio * 210);
+            const chipColor = `rgb(${r}, ${g}, ${b})`;
+
+            // แสง Glow รอบชิป
+            ctx.shadowColor = chipColor;
+            ctx.shadowBlur = 15 + heatRatio * 15;
+            ctx.fillStyle = chipColor;
+            ctx.beginPath();
+            ctx.roundRect(chipX, chipY, chipW, chipH, 6);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(simState.target === 'pc' ? 'CPU DIE' : 'SWITCH ASIC', width / 2, chipY + 17);
+
+            // 4. วาดชุดระบายความร้อนเหนือชิป (Heatsink / AIO Block)
+            const sinkW = 96;
+            const sinkH = simState.target === 'pc' ? 68 : 42;
+            const sinkX = width / 2 - sinkW / 2;
+            const sinkY = chipY - sinkH - 4;
+
+            if (simState.cooler === 'aio') {
+                // วาด Pump Block + ท่อน้ำไปที่หม้อน้ำด้านบน
+                ctx.fillStyle = '#1e293b';
+                ctx.strokeStyle = '#06b6d4';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(width / 2 - 28, chipY - 34, 56, 30, 8);
+                ctx.fill();
+                ctx.stroke();
+
+                // หม้อน้ำด้านบนเคส
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(boxX + 40, boxY + 8, boxW - 80, 18);
+                // สายยาง 2 เส้น
+                ctx.strokeStyle = '#0284c7';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(width / 2 - 12, chipY - 34);
+                ctx.bezierCurveTo(width / 2 - 30, boxY + 40, boxX + 70, boxY + 50, boxX + 70, boxY + 26);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#f97316';
+                ctx.beginPath();
+                ctx.moveTo(width / 2 + 12, chipY - 34);
+                ctx.bezierCurveTo(width / 2 + 30, boxY + 40, boxX + boxW - 70, boxY + 50, boxX + boxW - 70, boxY + 26);
+                ctx.stroke();
+            } else {
+                // วาดครีบ Heatsink (Fins)
+                const finCount = 9;
+                const finGap = sinkW / finCount;
+                for (let f = 0; f < finCount; f++) {
+                    ctx.fillStyle = f % 2 === 0 ? '#64748b' : '#94a3b8';
+                    ctx.fillRect(sinkX + f * finGap + 2, sinkY, finGap - 4, sinkH);
+                }
+            }
+
+            // 5. วาดพัดลม Intake (ซ้าย) และ Exhaust (ขวา) หมุนตามความเร็ว PWM
+            const effectiveSpeed = simState.cooler === 'passive' ? 0 : (simState.fanPwm / 100);
+            simState.fanAngle += effectiveSpeed * 0.28;
+
+            drawFanUnit(boxX - 10, boxY + boxH * 0.35, simState.fanAngle, '#06b6d4', 'IN');
+            if (simState.target === 'pc') {
+                drawFanUnit(boxX - 10, boxY + boxH * 0.72, simState.fanAngle, '#06b6d4', 'IN');
+            }
+            drawFanUnit(boxX + boxW + 10, boxY + boxH * 0.45, simState.fanAngle, '#f97316', 'OUT');
+
+            // 6. อัปเดตและวาดอนุภาคการไหลเวียนอากาศ (Airflow Particles)
+            const flowSpeedMultiplier = simState.cooler === 'passive' ? 0.45 : (0.35 + effectiveSpeed * 2.4);
+
+            particles.forEach(p => {
+                p.x += p.vx * flowSpeedMultiplier;
+                p.y += p.vy;
+
+                // วนอนุภาคกลับไปด้านซ้ายเมื่อทะลุออกด้านขวา
+                if (p.x > boxX + boxW + 45) {
+                    p.x = boxX - 45 - Math.random() * 20;
+                    p.y = boxY + 15 + Math.random() * (boxH - 30);
+                    p.heat = 0;
+                }
+
+                // เมื่ออนุภาคเคลื่อนที่ผ่านบริเวณกึ่งกลาง (ฮีทซิงค์/ชิป) จะรับความร้อนเปลี่ยนเป็นสีส้ม/แดง
+                if (p.x > width / 2 - 35) {
+                    const targetHeat = Math.min(1, 0.35 + heatRatio * 0.75);
+                    p.heat += (targetHeat - p.heat) * 0.08;
+                } else {
+                    p.heat = 0;
+                }
+
+                // คำนวณสีอนุภาคจากเย็น (Cyan #38bdf8) -> ร้อน (Orange/Red #f97316 / #ef4444)
+                const pr = Math.round(56 + p.heat * 195);
+                const pg = Math.round(189 - p.heat * 125);
+                const pb = Math.round(248 - p.heat * 215);
+
+                ctx.fillStyle = `rgba(${pr}, ${pg}, ${pb}, 0.85)`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                // วาดหางลม (Motion Trail)
+                ctx.strokeStyle = `rgba(${pr}, ${pg}, ${pb}, 0.3)`;
+                ctx.lineWidth = p.size * 0.8;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p.x - (6 + flowSpeedMultiplier * 5), p.y);
+                ctx.stroke();
+            });
+
+            requestAnimationFrame(renderSimulationLoop);
+        }
+
+        function drawFanUnit(cx, cy, angle, color, label) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            
+            // กรอบพัดลม
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(0, 0, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // ใบพัดหมุน
+            ctx.rotate(angle);
+            ctx.fillStyle = color;
+            for (let b = 0; b < 4; b++) {
+                ctx.rotate(Math.PI / 2);
+                ctx.beginPath();
+                ctx.ellipse(0, -7, 3, 6, 0.3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        // -------------------------------------------------------------------------
+        // 3. ฟังก์ชันดาวน์โหลดไฟล์ index.html และคัดลอกโค้ดสำหรับ GitHub Pages
+        // -------------------------------------------------------------------------
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function getFullPageHtml() {
+            return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        }
+
+        function downloadHtmlFile() {
+            try {
+                const htmlContent = getFullPageHtml();
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('✅ ดาวน์โหลดไฟล์ index.html สำเร็จ! พร้อมอัปโหลดขึ้น GitHub Pages แล้ว');
+            } catch (err) {
+                showToast('⚠️ ไม่สามารถดาวน์โหลดอัตโนมัติได้ กรุณากดปุ่ม "คัดลอกโค้ด HTML ทั้งหมด" แทนครับ');
+            }
+        }
+
+        function copyTextFallback(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('❌ คัดลอกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyFullHtmlCode() {
+            copyTextFallback(getFullPageHtml(), '📋 คัดลอกโค้ด HTML ทั้งหมดเรียบร้อย! นำไปวางบันทึกเป็นไฟล์ index.html ได้เลย');
+        }
+
+        function copyGitCommands() {
+            const cmds = document.getElementById('git-commands').textContent;
+            copyTextFallback(cmds, '📋 คัดลอกคำสั่ง Git เรียบร้อยแล้ว!');
+        }
+
+        // -------------------------------------------------------------------------
+        // 4. ระบบ Dark/Light Mode และเมนูมือถือ
+        // -------------------------------------------------------------------------
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const htmlEl = document.documentElement;
+
+        function updateThemeIcons() {
+            if (htmlEl.classList.contains('dark')) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        try {
+            if (localStorage.getItem('cooling-theme') === 'light') {
+                htmlEl.classList.remove('dark');
+            }
+        } catch (e) {}
+        updateThemeIcons();
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            try {
+                localStorage.setItem('cooling-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            } catch (e) {}
+            updateThemeIcons();
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จสมบูรณ์
+        window.addEventListener('load', () => {
+            renderCoolingCards();
+            resizeCanvas();
+            initParticles();
+            syncInputsToState();
+            renderSimulationLoop();
+        });
+    </script>
+</body>
+</html>
